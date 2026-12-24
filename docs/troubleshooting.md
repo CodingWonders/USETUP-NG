@@ -22,6 +22,7 @@
 | `is on the disk this computer starts from` | Protection: choose another disk |
 | `is not empty. Give another -WorkFolder` | The folder has files of another run |
 | `cannot be installed unattended without a product key` | Add `-ProductKey`. See [unattended.md](unattended.md#product-keys) |
+| `has characters that this media cannot store` | Use a `-UserName` in the language of the media, or without accents |
 | `SETUPREG.HIV has no product data` | The media is damaged or modified. Try the original |
 
 When the script fails, it dismounts what it mounted and keeps the work folder, whose path it shows.

@@ -26,6 +26,7 @@
     restarts once more after setup to log on as the new user.
 .PARAMETER UserName
     With -Unattended: the administrator account to create, without a password. The Administrator account has none either.
+    The name can only have characters of the language of the media.
 .PARAMETER ComputerName
     With -Unattended: the computer name. By default, USETUPNG- and a random number.
 .PARAMETER ProductKey
@@ -114,6 +115,8 @@ try {
     if ($Unattended) {
         if ($AnswerFile) { throw 'Use -AnswerFile or -Unattended, not both' }
         $setupKey = Get-SetupKey $media.Folder $media.Sif $ProductKey
+        # A letter that the code page does not have would become another one, or a question mark
+        if (-not $media.Ansi.GetString($media.Ansi.GetBytes($UserName)).Equals($UserName)) { throw "The user name $UserName has characters that this media cannot store (code page $($media.Ansi.CodePage)). Give another one with -UserName" }
     } elseif ($UserName -ne 'User' -or $ProductKey -or $Resolution -or $PSBoundParameters.ContainsKey('ComputerName')) {
         throw '-UserName, -ComputerName, -ProductKey and -Resolution need -Unattended'
     }
@@ -164,8 +167,8 @@ try {
         Write-Step "Writing the answers for GUI setup: computer $ComputerName, user $UserName"
         $AnswerFile = Join-Path $work.Folder 'winnt.sif'
         $extraLines = @(foreach ($p in $patches) { if ($p.Answers) { & $p.Answers $setup } })
-        Write-UnattendedAnswers $AnswerFile $setupKey $UserName $ComputerName $Resolution $WindowsFolder (Join-Path $work.Staging 'HIVESFT.INF') $extraLines $media.Server
-        Write-FirstLogonScript (Join-Path $setup.System32 'usetupng.vbs') $UserName $patches
+        Write-UnattendedAnswers $AnswerFile $setupKey $UserName $ComputerName $Resolution $WindowsFolder (Join-Path $work.Staging 'HIVESFT.INF') $extraLines $media.Server $media.Ansi
+        Write-FirstLogonScript (Join-Path $setup.System32 'usetupng.vbs') $UserName $patches $media.Ansi
     }
     if ($NoCdCopy) { $setupSource = '\device\cdrom0\' }
     else {

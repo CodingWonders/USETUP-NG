@@ -14,7 +14,7 @@ There are two ways to run GUI setup without questions: let the script write the 
 
 | Setting | Value |
 |---|---|
-| User | `-UserName`, an administrator **without a password** |
+| User | `-UserName`, an administrator **without a password**. The name can only have characters of the language of the media |
 | Administrator account | **No password** |
 | Computer name | `-ComputerName`, or `USETUPNG-` and a random number |
 | Network | Default components, workgroup `WORKGROUP` |
