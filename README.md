@@ -104,3 +104,11 @@ XP ignores USB mice and keyboards until GUI setup has installed devices; Microso
 - Files on a second CD (Tablet PC, Media Center) and `$OEM$` folders are not copied.
 - Third-party storage drivers (the F6 floppy) are not supported.
 - Computer types that are not ACPI show a warning. Only `e_isa_up` has been tested, with Windows 2000 on VMware.
+
+## License
+
+Copyright (C) 2026 CodingWonders
+
+USETUP-NG is free software under the [GNU General Public License v3.0](LICENSE). It comes without any warranty.
+
+This covers the scripts and the documentation of this project. It has no Windows files: you need your own setup media and product keys, under the license of Microsoft.
