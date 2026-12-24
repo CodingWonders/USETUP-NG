@@ -1,6 +1,6 @@
 # Installing
 
-How to use `Install-NT5.ps1`, from the first command to the Windows desktop. For an installation without questions, read [unattended.md](unattended.md) too.
+How to use `USETUPNG.ps1`, from the first command to the Windows desktop. For an installation without questions, read [unattended.md](unattended.md) too.
 
 - [What you need](#what-you-need)
 - [Quick start](#quick-start)
@@ -31,7 +31,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 ## Quick start
 
 ```powershell
-.\Install-NT5.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd
+.\USETUPNG.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd
 ```
 
 ```powershell
@@ -53,7 +53,7 @@ The script looks for `TXTSETUP.SIF` in that folder and in its `AMD64` and `I386`
 ## 2. Look at the media
 
 ```powershell
-.\Install-NT5.ps1 -Source D:\iso\xp.iso -ListOptions
+.\USETUPNG.ps1 -Source D:\iso\xp.iso -ListOptions
 ```
 
 This shows the version, the default Windows folder, the computer types for `-ComputerType` and the storage drivers for `-BootDrivers`. It changes nothing and needs no elevation.
@@ -63,7 +63,7 @@ This shows the version, the default Windows folder, the computer types for `-Com
 ### A new VHD
 
 ```powershell
-.\Install-NT5.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd -VhdSize 20GB
+.\USETUPNG.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd -VhdSize 20GB
 ```
 
 The VHD is dynamic, with an MBR and one active NTFS partition. The default size is 8 GB. An existing file is only replaced with `-Force`, and never while it is attached.
@@ -73,7 +73,7 @@ Use `.vhd` for Hyper-V Gen1 VMs and for other virtualization software that reads
 ### An existing volume
 
 ```powershell
-.\Install-NT5.ps1 -Source E:\ -TargetDrive X:
+.\USETUPNG.ps1 -Source E:\ -TargetDrive X:
 ```
 
 The volume is never formatted, and you have to confirm before anything is written. The script refuses:
@@ -117,7 +117,7 @@ The media may list more, which `-ListOptions` shows. Of the ones that are not AC
 The list you give replaces the default one, so repeat the ones you still need:
 
 ```powershell
-.\Install-NT5.ps1 -Source E:\ -TargetDrive X: -BootDrivers atapi, pciide, intelide, symc8xx
+.\USETUPNG.ps1 -Source E:\ -TargetDrive X: -BootDrivers atapi, pciide, intelide, symc8xx
 ```
 
 Only drivers that are on the media can be used. There is no equivalent of the F6 floppy.
@@ -164,7 +164,7 @@ GUI setup reads more files from the setup CD. So that you do not need it, the wh
 ### See everything it does
 
 ```powershell
-.\Install-NT5.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd -DebugLog
+.\USETUPNG.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd -DebugLog
 ```
 
 `-DebugLog` adds these lines to the normal output, in magenta:
@@ -178,7 +178,7 @@ GUI setup reads more files from the setup CD. So that you do not need it, the wh
 There are tens of thousands of lines, so it is easier to read in a file. `*>` saves all the output, and nothing is shown in the window:
 
 ```powershell
-.\Install-NT5.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd -DebugLog *> D:\vm\debug.log
+.\USETUPNG.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd -DebugLog *> D:\vm\debug.log
 ```
 
 Product keys and passwords are replaced with `(hidden)`. Names of users, computers and folders are not, so look through the file before you share it.
@@ -225,5 +225,5 @@ GUI setup then runs as usual, and asks for the product key, names and network se
 The same text is available with:
 
 ```powershell
-Get-Help .\Install-NT5.ps1 -Full
+Get-Help .\USETUPNG.ps1 -Full
 ```

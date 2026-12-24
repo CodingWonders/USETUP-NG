@@ -19,7 +19,7 @@ Builds a disk from one of the configurations in `isotests\configs.json`, puts it
 | `-Name` | menu | One or more configurations, separated by commas. They run one after the other, and an error stops them |
 | `-All` | off | Every configuration. If one fails, it goes on with the next, and it shows a summary at the end. The machines stay on |
 | `-Platform` | the one in the JSON file | `HyperV`, `VMware`, or `None` to only make the disk |
-| `-Options` | none | More parameters for `Install-NT5.ps1`, such as `@{ Resolution = '800x600' }`. Needs an elevated window |
+| `-Options` | none | More parameters for `USETUPNG.ps1`, such as `@{ Resolution = '800x600' }`. Needs an elevated window |
 | `-NoStart` | off | Makes the machine but does not start it |
 | `-ConfigFile` | `configs.json` | Another JSON file |
 
@@ -59,7 +59,7 @@ The repository only has `configs.example.json`. Copy it to `configs.json`, and p
 
 - `name` has only letters, digits, dots, dashes and underscores. `title` is for the menu.
 - `iso` and `outputFolder` are relative to the folder of the JSON file, or absolute.
-- `options` can have any parameter of [`Install-NT5.ps1`](install.md) except the source and the target. `platforms` has the ones for a single platform. The order is `defaults`, `options`, `platforms` and `-Options`, and the last one wins.
+- `options` can have any parameter of [`USETUPNG.ps1`](install.md) except the source and the target. `platforms` has the ones for a single platform. The order is `defaults`, `options`, `platforms` and `-Options`, and the last one wins.
 - `presets` has named sets of options. `"Preset": "w2k-vmware"`, in any place with options, adds the ones of that preset. The options next to it win. This one sets the fast HAL for Windows 2000 on VMware.
 - `vmwareGuest` is the type of machine for VMware: for example, `winNetEnterprise` for Server 2003 Enterprise and `winXPPro-64` for XP x64. The types that end in `-64` get an e1000 network card, as x64 Windows has no driver for the other one.
 - A configuration can have its own `platform` and `memoryMB`.

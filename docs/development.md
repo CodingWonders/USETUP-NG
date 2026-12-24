@@ -3,10 +3,11 @@
 ## Layout
 
 ```
-Install-NT5.ps1            the installer
+USETUPNG.ps1               the installer: parameters, order of the steps and clean-up
 Test-NT5Boot.ps1           starts a disk in Hyper-V
 Clear-NT5Boot.ps1          removes the boot data from a copy
-lib\Common.ps1             functions shared by the scripts
+lib\Common.ps1             functions shared by all the scripts
+lib\Media.ps1 ...          modules of the installer, one for each task
 lib\InfHive.cs             builds and reads registry hives
 isotests\                  discs, configurations and loader for tests
 patches\                   changes to Windows, loaded by the installer
@@ -15,24 +16,42 @@ docs\                      this documentation
 screenshots\               screenshots of the tests
 ```
 
+### Modules of the installer
+
+`USETUPNG.ps1` loads them all, and calls them in this order:
+
+| Module | Main functions | Use |
+|---|---|---|
+| `Media.ps1` | `Open-SetupMedia`, `Get-SetupHardware`, `Show-MediaOptions`, `Close-SetupMedia` | Finds the media and reads `TXTSETUP.SIF`. `Get-SifSections`, `Get-SifValue` and `Expand-SifString` read SIF and INI files, with section names in lower case |
+| `Patches.ps1` | `Import-SetupPatches` | Loads the [patches](patches.md) for an installation |
+| `Target.ps1` | `New-VhdTarget`, `Get-VolumeTarget`, `Close-Target` | Makes the VHD, or checks an existing volume |
+| `Files.ps1` | `New-WorkFolder`, `Expand-SetupMedia`, `Get-SourceDisks`, `Get-FileList`, `Copy-FileList`, `Copy-SetupCd` | Expands the media, decides where each file goes, and copies it |
+| `Registry.ps1` | `New-SetupHives` | Builds the hives. `Set-NlsFromSif`, `Set-TextModeHardware`, `Copy-SetupRegistryDefaults`, `Set-SetupState` and `Set-LicenceData` add what is not in the INF files |
+| `Answers.ps1` | `Get-SetupKey`, `Write-UnattendedAnswers`, `Write-FirstLogonScript`, `Write-SetupAnswers` | `-Unattended`, and `$winnt$.inf` |
+| `Boot.ps1` | `Install-BootFiles` | Loader, `BOOT.INI` and boot sector |
+
+They only define functions, and take what they need as parameters. The only things that they use from the script are `$DebugLog`, through `Write-DebugLog`, and `$InfHive`. These hashtables go from one to the next:
+
+| Hashtable | Made by | Content |
+|---|---|---|
+| `$media` | `Open-SetupMedia` | `Folder` and `Folders` of the setup files, `Sif`, code pages (`Ansi`, `Oem`), version, `X64`, `Server`, `Label` |
+| `$hardware` | `Get-SetupHardware` | `HalLine`, `Acpi`, `Bus`, `BootDrivers` |
+| `$work` | `New-WorkFolder` | `Staging`, `Dir32`, `Cabs`, `Hives`, `Log` |
+| `$target` | `New-VhdTarget`, `Get-VolumeTarget` | `Root`, `Disk`, `Partition`, `FileSystem` |
+| `$setup` | `USETUPNG.ps1` | What the [patches](patches.md#setup) can see |
+
+`Open-SetupMedia` and `New-VhdTarget` fill a hashtable that they are given, so that the script can dismount the disc and the disk if they fail halfway.
+
 ### lib\Common.ps1
 
 | Function | Use |
 |---|---|
-| `Get-SifSections`, `Get-SifValue`, `Expand-SifString` | Read SIF and INI files. Section names are in lower case |
 | `Import-InfHive` | Compiles `InfHive.cs` and puts the type in `$InfHive` |
-| `Set-NlsFromSif` | Code pages and case table |
-| `Set-TextModeHardware` | Critical device database, input services and hardware profile |
-| `Copy-SetupRegistryDefaults` | Defaults from `SETUPREG.HIV` |
-| `Get-ProductData`, `Get-SystemPrefix`, `Get-ProductSuites` | Licence data |
-| `Get-CabinetFileName` | Long name inside a compressed file |
 | `Mount-SetupIso`, `Dismount-SetupIso` | Mount an ISO that several scripts can use at once |
 | `Expand-SetupIso` | Extracts an ISO with 7-Zip, if it cannot be mounted |
-| `Import-SetupPatches` | Loads the [patches](patches.md) for an installation |
-| `Get-InputDrivers` | Input drivers on the media |
-| `Get-SetupKey`, `Write-UnattendedAnswers`, `Write-FirstLogonScript` | `-Unattended` |
 | `Save-VMScreen`, `Connect-VMConsole`, `New-Gen1Vm` | Hyper-V |
 | `Clear-BootData` | Removes boot data |
+| `Write-DebugLog`, `Assert-Administrator`, `Resolve-FullPath`, `Read-AnsiLines` | Small helpers |
 
 ### lib\InfHive.cs
 

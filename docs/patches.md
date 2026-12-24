@@ -1,6 +1,6 @@
 # Patches
 
-A patch changes something of Windows itself, such as an error that a later service pack fixed. Each one is a `.ps1` file in the `patches` folder. `Install-NT5.ps1` loads all the files that it finds there, so to add a patch you only add a file. What text-mode setup would have done is not a patch, and is in the installer.
+A patch changes something of Windows itself, such as an error that a later service pack fixed. Each one is a `.ps1` file in the `patches` folder. `USETUPNG.ps1` loads all the files that it finds there, so to add a patch you only add a file. What text-mode setup would have done is not a patch, and is in the installer.
 
 | Patch | For | What it does |
 |---|---|---|
@@ -12,7 +12,7 @@ A patch changes something of Windows itself, such as an error that a later servi
 `-ListOptions` shows the ones for a media. To leave some out, give their names, which are the file names without `.ps1`:
 
 ```powershell
-.\Install-NT5.ps1 -Source D:\w2k.iso -VhdPath D:\vm\w2k.vhd -SkipPatches w2k-file-cache
+.\USETUPNG.ps1 -Source D:\w2k.iso -VhdPath D:\vm\w2k.vhd -SkipPatches w2k-file-cache
 ```
 
 To never use one, move its file out of the folder.
@@ -20,7 +20,7 @@ To never use one, move its file out of the folder.
 Optional patches are not used unless you ask for them:
 
 ```powershell
-.\Install-NT5.ps1 -Source D:\w2k3.iso -VhdPath D:\vm\w2k3.vhd -Unattended -ProductKey XXXXX-XXXXX-XXXXX-XXXXX-XXXXX -AddPatches w2k3-no-ie-hardening
+.\USETUPNG.ps1 -Source D:\w2k3.iso -VhdPath D:\vm\w2k3.vhd -Unattended -ProductKey XXXXX-XXXXX-XXXXX-XXXXX-XXXXX -AddPatches w2k3-no-ie-hardening
 ```
 
 If one that you ask for is not for that media or those options, the installer stops before it changes anything. In [`configs.json`](tools.md#configsjson), it is `"AddPatches": ["w2k3-no-ie-hardening"]` in the `options` of a configuration.

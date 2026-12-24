@@ -5,7 +5,7 @@ There are two ways to run GUI setup without questions: let the script write the 
 ## With -Unattended
 
 ```powershell
-.\Install-NT5.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd -Unattended -UserName Alice -ComputerName ALICE-PC -Resolution 1024x768
+.\USETUPNG.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd -Unattended -UserName Alice -ComputerName ALICE-PC -Resolution 1024x768
 ```
 
 **Using this option accepts the licence of Windows for you.**
@@ -68,7 +68,7 @@ The key has to match the media: a retail key does not work with volume licence m
 ## With your own answer file
 
 ```powershell
-.\Install-NT5.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd -AnswerFile .\winnt.sif
+.\USETUPNG.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd -AnswerFile .\winnt.sif
 ```
 
 The file has the usual format of `WINNT.SIF` or `UNATTEND.TXT`. The script carries its sections over to `$winnt$.inf`, which is where GUI setup reads its answers.

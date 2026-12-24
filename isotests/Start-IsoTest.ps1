@@ -13,7 +13,7 @@
 .PARAMETER List
     Shows the configurations and changes nothing.
 .PARAMETER Options
-    More parameters for Install-NT5.ps1, which win over the ones in the JSON file. For example, @{ Resolution = '800x600' }
+    More parameters for USETUPNG.ps1, which win over the ones in the JSON file. For example, @{ Resolution = '800x600' }
 .PARAMETER NoStart
     Makes the machine but does not start it.
 .PARAMETER ConfigFile
@@ -39,7 +39,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
-$installer = Join-Path $repo 'Install-NT5.ps1'
+$installer = Join-Path $repo 'USETUPNG.ps1'
 . (Join-Path $repo 'lib\Common.ps1')
 
 function Join-Base([string]$Path) {
@@ -70,7 +70,7 @@ function Get-InstallOptions($Config, [string]$Target) {
     foreach ($k in $Options.Keys) { if ($k -ne 'Preset') { $all[$k] = $Options[$k] } }
     $known = (Get-Command $installer).Parameters.Keys
     foreach ($k in $all.Keys) {
-        if ($k -notin $known) { throw "Install-NT5.ps1 has no parameter $k (configuration $($Config.name))" }
+        if ($k -notin $known) { throw "USETUPNG.ps1 has no parameter $k (configuration $($Config.name))" }
         if ($k -in 'Source', 'VhdPath', 'TargetDrive', 'ListOptions') { throw "$k cannot be set in a configuration ($($Config.name))" }
     }
     $all
@@ -180,7 +180,7 @@ $out = Join-Base $json.defaults.outputFolder
 if ($WhatIfPreference) {
     foreach ($j in $jobs) {
         $text = ($j.Options.Keys | Sort-Object | ForEach-Object { "-$_ $(if ($_ -eq 'ProductKey') { '<hidden>' } else { $j.Options[$_] })" }) -join ' '
-        Write-Host "$($j.Config.name) on $($j.Target): Install-NT5.ps1 -Source '$($j.Iso)' $text"
+        Write-Host "$($j.Config.name) on $($j.Target): USETUPNG.ps1 -Source '$($j.Iso)' $text"
     }
     Write-Host "The disks would be in $out. Nothing was changed"
     return
@@ -214,7 +214,7 @@ try {
             $vhd = Join-Path $folder 'disk.vhd'
             try { $Host.UI.RawUI.WindowTitle = "USETUP-NG: $title, $($j.Target)" } catch { Write-Verbose 'This host has no window title' }
             $o = $j.Options
-            # Install-NT5.ps1 needs an empty work folder and does not delete one that it was given, so each build gets its own.
+            # USETUPNG.ps1 needs an empty work folder and does not delete one that it was given, so each build gets its own.
             # Without spaces: Windows PowerShell passes a folder with spaces and a backslash at the end wrongly to other programs
             if ($o.WorkFolder) { $o.WorkFolder = Join-Path $o.WorkFolder ($title -replace ' ', '_') }
             # The next disc is mounted before this one is dismounted. With no disc left, Windows unloads its CD-ROM driver, and
@@ -222,7 +222,7 @@ try {
             $next = $jobs | Select-Object -Skip ([array]::IndexOf($jobs, $j) + 1) | Select-Object -First 1
             if ($next -and $next.Iso -ne $j.Iso) { try { [void](Mount-SetupIso $next.Iso); $early.Add($next.Iso) } catch { Write-Warning "$_" } }
             & $installer -Source $j.Iso -VhdPath $vhd -Confirm:$false @o
-            if (-not (Test-Path -LiteralPath $vhd)) { throw "Install-NT5.ps1 did not make $vhd" }
+            if (-not (Test-Path -LiteralPath $vhd)) { throw "USETUPNG.ps1 did not make $vhd" }
             if ($j.Target -eq 'HyperV') {
                 New-Gen1Vm $title $vhd $folder ($j.Memory * 1MB)
                 [void](Connect-VMConsole $title)

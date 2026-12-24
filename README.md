@@ -31,22 +31,22 @@ It has been tested with Windows 2000, XP (x86 and x64) and Server 2003 in Hyper-
 See what the media offers (no elevation needed):
 
 ```powershell
-.\Install-NT5.ps1 -Source D:\iso\xp.iso -ListOptions
+.\USETUPNG.ps1 -Source D:\iso\xp.iso -ListOptions
 ```
 
 Install to a new VHD:
 
 ```powershell
-.\Install-NT5.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd
+.\USETUPNG.ps1 -Source D:\iso\xp.iso -VhdPath D:\vm\xp.vhd
 ```
 
 Install to an existing NTFS or FAT32 volume on an MBR disk. It is never formatted, and you are asked to confirm:
 
 ```powershell
-.\Install-NT5.ps1 -Source E:\ -TargetDrive X: -BootDrivers atapi, pciide, intelide, symc8xx
+.\USETUPNG.ps1 -Source E:\ -TargetDrive X: -BootDrivers atapi, pciide, intelide, symc8xx
 ```
 
-`-Source` takes an ISO, a CD (or a copy of one), or an `I386` or `AMD64` folder. The other options are in `Get-Help .\Install-NT5.ps1 -Detailed`; the main ones:
+`-Source` takes an ISO, a CD (or a copy of one), or an `I386` or `AMD64` folder. The other options are in `Get-Help .\USETUPNG.ps1 -Detailed`; the main ones:
 
 | Option | Default | Use |
 |---|---|---|
@@ -71,7 +71,7 @@ XP ignores USB mice and keyboards until GUI setup has installed devices; Microso
 ## Unattended GUI setup
 
 ```powershell
-.\Install-NT5.ps1 -Source D:\xp.iso -VhdPath D:\vm\xp.vhd -Unattended -UserName Alice -Resolution 640x480
+.\USETUPNG.ps1 -Source D:\xp.iso -VhdPath D:\vm\xp.vhd -Unattended -UserName Alice -Resolution 640x480
 ```
 
 - `-UserName` becomes an administrator without a password. GUI setup cannot create users, so Administrator logs on once, a script creates the user, and Windows restarts into its account. Administrator has no password either.
