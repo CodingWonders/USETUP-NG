@@ -24,8 +24,8 @@ screenshots\               screenshots of the tests
 |---|---|---|
 | `Media.ps1` | `Open-SetupMedia`, `Get-SetupHardware`, `Show-MediaOptions`, `Close-SetupMedia` | Finds the media and reads `TXTSETUP.SIF`. `Get-SifSections`, `Get-SifValue` and `Expand-SifString` read SIF and INI files, with section names in lower case |
 | `Patches.ps1` | `Import-SetupPatches` | Loads the [patches](patches.md) for an installation |
-| `Target.ps1` | `New-VhdTarget`, `Get-VolumeTarget`, `Close-Target` | Makes the VHD, or checks an existing volume |
-| `Files.ps1` | `New-WorkFolder`, `Expand-SetupMedia`, `Get-SourceDisks`, `Get-FileList`, `Copy-FileList`, `Copy-SetupCd` | Expands the media, decides where each file goes, and copies it |
+| `Target.ps1` | `New-VhdTarget`, `Get-VolumeTarget`, `Assert-FreeSpace`, `Close-Target` | Makes the VHD, or checks an existing volume and its free space |
+| `Files.ps1` | `New-WorkFolder`, `Expand-SetupMedia`, `Get-SourceDisks`, `Get-FileList`, `Copy-FileList`, `Get-SetupCdSize`, `Copy-SetupCd` | Expands the media, decides where each file goes, and copies it |
 | `Registry.ps1` | `New-SetupHives` | Builds the hives. `Set-NlsFromSif`, `Set-TextModeHardware`, `Copy-SetupRegistryDefaults`, `Set-SetupState` and `Set-LicenceData` add what is not in the INF files |
 | `Answers.ps1` | `Get-SetupKey`, `Write-UnattendedAnswers`, `Write-FirstLogonScript`, `Write-SetupAnswers` | `-Unattended`, and `$winnt$.inf` |
 | `Boot.ps1` | `Install-BootFiles` | Loader, `BOOT.INI` and boot sector |

@@ -80,8 +80,10 @@ The volume is never formatted, and you have to confirm before anything is writte
 
 - the disk this computer starts from
 - GPT disks, because NT 5.x cannot start from them
+- logical drives, because only a primary partition can be made active. `-NoBoot` allows them
 - anything that is not NTFS or FAT32
 - a volume that already has the Windows folder, unless you give `-Force`
+- a volume without enough free space for Windows, as the media states it, and the [copy of the setup CD](#the-copy-of-the-setup-cd). With `-Force`, this is only a warning
 
 Unless you use `-NoBoot`, the MBR code and boot sector are replaced and the partition becomes the active one. **Another system on that disk may stop starting.**
 
@@ -218,7 +220,7 @@ GUI setup then runs as usual, and asks for the product key, names and network se
 | `-RDisk` | `0` | Disk number for `BOOT.INI`, from 0 to 7 |
 | `-WorkFolder` | new folder in `TEMP` | Folder for the expanded files, hives and logs. Its `staging` and `hives` folders have to be empty or missing |
 | `-KeepWork` | off | Keeps the default work folder after a good run. One you name with `-WorkFolder` is always kept |
-| `-Force` | off | Replaces an existing VHD, or installs over existing Windows and `CD` folders |
+| `-Force` | off | Replaces an existing VHD, or installs over existing Windows and `CD` folders, even if the free space looks too small |
 | `-DebugLog` | off | [Shows everything the script does](#see-everything-it-does) |
 | `-WhatIf`, `-Confirm` | | The usual PowerShell ones |
 
