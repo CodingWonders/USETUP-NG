@@ -80,6 +80,8 @@ param(
     [switch]$Force,
     [switch]$DebugLog
 )
+Write-Host 'USETUPNG -- (c) CodingWonders Software'
+Write-Host ''
 foreach ($module in 'Common', 'Media', 'Patches', 'Target', 'Files', 'Registry', 'Answers', 'Boot') { . "$PSScriptRoot\lib\$module.ps1" }
 $clock = [Diagnostics.Stopwatch]::StartNew()
 
