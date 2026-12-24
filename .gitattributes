@@ -1,0 +1,4 @@
+# The scripts have CRLF line ends, on any computer
+* text=auto eol=crlf
+*.png binary
+*.pdf binary

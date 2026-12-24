@@ -1,0 +1,22 @@
+# Setup discs, and folders or files taken out of them
+*.iso
+*.ISO
+SERIAL.RTF
+
+# Test configurations with product keys. configs.example.json has the format
+isotests/configs.json
+
+# Test machines, and work folders of the installer. Their winnt.sif has the product key
+isotests/vms/
+isotests/work/
+*.vhd
+*.vhdx
+*.vmdk
+winnt.sif
+
+# Summaries and test record of the project, which are not part of it
+USETUP-NG summary*.pdf
+USETUP-NG resumen*.pdf
+USETUP-NG test record.pdf
+
+__pycache__/

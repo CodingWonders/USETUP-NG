@@ -1,0 +1,4 @@
+# Discs, disks of the test machines, and the file with the product keys
+*.iso
+vms/
+configs.json

@@ -1,0 +1,73 @@
+{
+  "defaults": {
+    "platform": "HyperV",
+    "outputFolder": "vms",
+    "memoryMB": 512,
+    "options": {
+      "Unattended": true,
+      "UserName": "User",
+      "DebugLog": true
+    }
+  },
+  "presets": {
+    "w2k-vmware": {
+      "ComputerType": "acpipic_up"
+    }
+  },
+  "configs": [
+    {
+      "name": "xp-en-sp3",
+      "title": "Windows XP Professional SP3, English",
+      "iso": "xp.iso",
+      "vmwareGuest": "winxppro",
+      "options": {
+        "Resolution": "1024x768"
+      }
+    },
+    {
+      "name": "w2k-en-sp4",
+      "title": "Windows 2000 Professional SP4, English",
+      "iso": "w2k.iso",
+      "vmwareGuest": "win2000pro",
+      "options": {
+        "ProductKey": "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+      },
+      "platforms": {
+        "VMware": {
+          "Preset": "w2k-vmware"
+        }
+      }
+    },
+    {
+      "name": "w2k3-en-r2-sp2",
+      "title": "Windows Server 2003 R2 Enterprise SP2, English",
+      "iso": "w2k3.iso",
+      "vmwareGuest": "winNetEnterprise",
+      "options": {
+        "Resolution": "1024x768",
+        "ProductKey": "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+      }
+    },
+    {
+      "name": "xp-en-x64",
+      "title": "Windows XP Professional x64 Edition, English",
+      "iso": "xp-x64.iso",
+      "vmwareGuest": "winXPPro-64",
+      "options": {
+        "Resolution": "1024x768",
+        "ProductKey": "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+      }
+    },
+    {
+      "name": "xp-en-x64-vmware",
+      "title": "Windows XP Professional x64 Edition, English (VMware)",
+      "platform": "VMware",
+      "iso": "xp-x64.iso",
+      "vmwareGuest": "winXPPro-64",
+      "options": {
+        "Resolution": "1024x768",
+        "ProductKey": "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+      }
+    }
+  ]
+}
