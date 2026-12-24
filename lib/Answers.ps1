@@ -18,7 +18,7 @@ function Get-SetupKey([string]$Src, $Sif, [string]$ProductKey) {
     throw 'This media cannot be installed unattended without a product key. Give one with -ProductKey'
 }
 
-function Write-UnattendedAnswers([string]$Path, [string]$KeyLine, [string]$UserName, [string]$ComputerName, [string]$Resolution, [string]$WindowsFolder, [string]$SoftwareInf, [string[]]$ExtraLines, [bool]$Server) {
+function Write-UnattendedAnswers([string]$Path, [string]$KeyLine, [string]$UserName, [string]$ComputerName, [string]$Resolution, [string]$WindowsFolder, [string]$SoftwareInf, [string[]]$ExtraLines, [bool]$Server, [Text.Encoding]$Ansi) {
     # The time zone of this computer, by the number that HIVESFT.INF gives it. 85 is London
     $zone = 85; $pattern = 'Time Zones\\' + [regex]::Escape((Get-TimeZone).Id) + '"?\s*,\s*"?Index"?\s*,[^,]*,\s*(\d+)'
     foreach ($l in (Read-AnsiLines $SoftwareInf)) { if ($l -match $pattern) { $zone = [int]$Matches[1]; break } }
@@ -37,12 +37,14 @@ function Write-UnattendedAnswers([string]$Path, [string]$KeyLine, [string]$UserN
     # Server editions ask for the licensing mode. This is what setup itself proposes
     if ($Server) { $lines += '', '[LicenseFilePrintData]', 'AutoMode=PerServer', 'AutoUsers=5' }
     if ($ExtraLines) { $lines += @('') + $ExtraLines }
-    [IO.File]::WriteAllLines($Path, [string[]]$lines, [Text.Encoding]::GetEncoding(28591))
+    # GUI setup reads the answers in the ANSI code page of the media
+    [IO.File]::WriteAllLines($Path, [string[]]$lines, $Ansi)
 }
 
-function Write-FirstLogonScript([string]$Path, [string]$UserName, $Patches) {
+function Write-FirstLogonScript([string]$Path, [string]$UserName, $Patches, [Text.Encoding]$Ansi) {
     # GUI setup cannot create users. This runs once, when Administrator logs on after setup: it creates the user and
-    # restarts into its account. Before the restart it runs the code of the patches, each one in a Sub of its own
+    # restarts into its account. Before the restart it runs the code of the patches, each one in a Sub of its own.
+    # Windows Script Host reads it in the ANSI code page of the new Windows
     $script = @'
 Option Explicit
 Dim name, net, admins, computer, user, reg, os, winlogon
@@ -74,7 +76,7 @@ Next
     $code = ''; $n = 0
     foreach ($p in @($Patches | Where-Object { $_.FirstLogon })) { $n++; $code += "' $($p.Name)`nPatch$n`nSub Patch$n`n$($p.FirstLogon)`nEnd Sub`n" }
     Write-DebugLog "Writing $Path"
-    [IO.File]::WriteAllText($Path, ($script.Replace('@PATCHES@', $code).Replace('@NAME@', $UserName) -replace '\r?\n', "`r`n"), [Text.Encoding]::GetEncoding(28591))
+    [IO.File]::WriteAllText($Path, ($script.Replace('@PATCHES@', $code).Replace('@NAME@', $UserName) -replace '\r?\n', "`r`n"), $Ansi)
 }
 
 function Write-SetupAnswers([string]$Path, [string]$AnswerFile, [string]$SourcePath, [string]$ProductType) {
