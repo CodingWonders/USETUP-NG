@@ -19,6 +19,8 @@
 | `already exists. Use -Force` | Add `-Force` to replace it. A replaced VHD cannot be recovered |
 | `is attached. Detach it first` | Another program has the VHD open, or an earlier run was closed. `Dismount-DiskImage` detaches it |
 | `is on a GPT disk` | NT 5.x needs an MBR disk |
+| `is a logical drive` | Use a primary partition. With `-NoBoot`, a logical drive is accepted, and you prepare the boot with another tool |
+| `MB free, and the installation needs about` | Free some space, use a larger volume, or add `-NoCdCopy`. `-Force` goes on with a warning |
 | `is on the disk this computer starts from` | Protection: choose another disk |
 | `is not empty. Give another -WorkFolder` | The folder has files of another run |
 | `cannot be installed unattended without a product key` | Add `-ProductKey`. See [unattended.md](unattended.md#product-keys) |

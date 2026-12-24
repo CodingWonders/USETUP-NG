@@ -129,7 +129,8 @@ try {
         # A new VHD needs no confirmation, but -WhatIf has to stop here
         if ($WhatIfPreference) { [void]$PSCmdlet.ShouldProcess($VhdPath, "Create the VHD and install $($media.Label)"); return }
     } else {
-        $target = Get-VolumeTarget $TargetDrive $WindowsFolder $(if (-not $NoCdCopy) { $cdFolder }) $Force
+        $target = Get-VolumeTarget $TargetDrive $WindowsFolder $(if (-not $NoCdCopy) { $cdFolder }) $Force $NoBoot
+        Assert-FreeSpace $target $media.Sif $(if ($NoCdCopy) { 0 } else { Get-SetupCdSize $media.Root $media.Folders }) $Force
         $what = "disk $($target.Disk.Number) ($($target.Disk.FriendlyName)), partition $($target.Partition.PartitionNumber)"
         $action = if ($NoBoot) { "Install $($media.Label)" } else { "Install $($media.Label), replace the MBR and boot sector, and make the partition active" }
         if (-not $PSCmdlet.ShouldProcess("$($target.Root) on $what", $action)) { return }

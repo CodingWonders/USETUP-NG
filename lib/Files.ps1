@@ -216,6 +216,12 @@ function Copy-FileList([hashtable]$List, [hashtable]$Media, [hashtable]$Work, [s
     if ($List.OtherCd.Count) { Write-Host "Files on another CD (optional editions), skipped: $($List.OtherCd.Count)" }
 }
 
+function Get-SetupCdSize([string]$CdRoot, [string[]]$Folders) {
+    # Size of what Copy-SetupCd copies
+    $from = if ($CdRoot.TrimEnd('\') -ne $Folders[0]) { $CdRoot } else { $Folders }
+    return [long](Get-ChildItem -LiteralPath $from -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
+}
+
 function Copy-SetupCd([string]$Log, [string]$CdRoot, [string[]]$Folders, [string]$MainFolder, [string]$Dst, [string[]]$Tags) {
     # The whole CD, or only its setup folders if that is all the source has. Files lose the read-only attribute of a CD
     New-Item -ItemType Directory -Force $Dst | Out-Null
