@@ -5,8 +5,7 @@
     "memoryMB": 512,
     "options": {
       "Unattended": true,
-      "UserName": "User",
-      "DebugLog": true
+      "UserName": "User"
     }
   },
   "presets": {

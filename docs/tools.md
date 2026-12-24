@@ -39,7 +39,7 @@ The repository only has `configs.example.json`. Copy it to `configs.json`, and p
     "platform": "HyperV",
     "outputFolder": "vms",
     "memoryMB": 512,
-    "options": { "Unattended": true, "UserName": "User", "DebugLog": true }
+    "options": { "Unattended": true, "UserName": "User" }
   },
   "presets": {
     "w2k-vmware": { "ComputerType": "acpipic_up" }
@@ -62,6 +62,7 @@ The repository only has `configs.example.json`. Copy it to `configs.json`, and p
 - `options` can have any parameter of [`USETUPNG.ps1`](install.md) except the source and the target. `platforms` has the ones for a single platform. The order is `defaults`, `options`, `platforms` and `-Options`, and the last one wins.
 - `presets` has named sets of options. `"Preset": "w2k-vmware"`, in any place with options, adds the ones of that preset. The options next to it win. This one sets the fast HAL for Windows 2000 on VMware.
 - `vmwareGuest` is the type of machine for VMware: for example, `winNetEnterprise` for Server 2003 Enterprise and `winXPPro-64` for XP x64. The types that end in `-64` get an e1000 network card, as x64 Windows has no driver for the other one.
+- For a build that [shows everything it does](install.md#see-everything-it-does), add `"DebugLog": true` to the `options` of a configuration, or to `defaults` for all of them.
 - A configuration can have its own `platform` and `memoryMB`.
 - To have a configuration for each platform, repeat it with another `name` and `platform`. The names that end in `-vmware` do this. `-All` runs both, and `-All -Platform` makes all of them, so each disc twice, for the same platform.
 
