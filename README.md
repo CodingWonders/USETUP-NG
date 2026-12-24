@@ -6,14 +6,6 @@ Version, Windows folder, driver cabinets, code pages, HALs and file lists are re
 
 It has been tested with Windows 2000, XP (x86 and x64) and Server 2003 in Hyper-V and VMware Workstation, from first boot to desktop. Real hardware and Server 2003 x64 have not been tested; see [what has been tested](docs/development.md#what-has-been-tested).
 
-## Latest changes
-
-- **Windows Server 2003 and XP x64** can be installed. Server 2003 R2 Enterprise SP2 (x86) and XP Professional x64 Edition reach the desktop in Hyper-V and VMware. [What came up](docs/server-2003-and-x64.md), with screenshots.
-- **`Install-NT5.ps1` is now `USETUPNG.ps1`**, with the same parameters. Its code is split into [modules](docs/development.md#modules-of-the-installer) in `lib`, one for each task.
-- **Optional patches**, which are only used if you ask for them with `-AddPatches`. The first one, `w2k3-no-ie-hardening`, turns off Internet Explorer Enhanced Security Configuration in Server 2003.
-- **Faster copies**: the setup CD is copied with one thread for each processor.
-- **Test configurations** for Server 2003 and XP x64 in `isotests\configs.example.json`. Debug logging is off in all of them unless you add `"DebugLog": true` to the options.
-
 ## Documentation
 
 | Guide | Contents |
