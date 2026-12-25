@@ -524,6 +524,35 @@ public static class InfHive
         SetRaw(hive, path, name, expand ? 2 : 1, Unicode(value));
     }
 
+    public static void SetQword(string hive, string path, string name, ulong value)
+    {
+        SetRaw(hive, path, name, 11, BitConverter.GetBytes(value));
+    }
+
+    // Sets a value of any type (a REG_* number). The data is written as it is: texts need their UTF-16 bytes and final null
+    public static void SetValue(string hive, string path, string name, int type, byte[] data)
+    {
+        SetRaw(hive, path, name, type, data);
+    }
+
+    // Deletes a value. Returns false if the key or the value does not exist, and never creates the key
+    public static bool DeleteValue(string hive, string path, string name)
+    {
+        UIntPtr key;
+        int rc = RegOpenKeyEx(Roots[hive], path, 0, KEY_ALL_ACCESS, out key);
+        if (rc == 2) return false; // ERROR_FILE_NOT_FOUND
+        Check(rc, "RegOpenKeyEx " + hive + "\\" + path);
+        try
+        {
+            rc = RegDeleteValue(key, name);
+            if (rc == 2) return false;
+            Check(rc, "RegDeleteValue " + path + "\\" + name);
+        }
+        finally { RegCloseKey(key); }
+        if (Trace != null) TraceValue("Delete", hive, path, name, null);
+        return true;
+    }
+
     static void SetRaw(string hive, string path, string name, int type, byte[] data)
     {
         UIntPtr key; int disp;

@@ -90,7 +90,11 @@ Patches run in the order of their file names. A file that returns something else
 
 ### Registry
 
-`$InfHive` writes to the hives `SYSTEM`, `SOFTWARE`, `DEFAULT` and `USERDIFF`, with `CreateKey`, `SetString`, `SetDword`, `SetMultiString` and `SetBinary`. In `SYSTEM`, use `ControlSet001`, as there is no `CurrentControlSet` yet. The functions of `lib\Common.ps1` are also there.
+`$InfHive` writes to the hives `SYSTEM`, `SOFTWARE`, `DEFAULT` and `USERDIFF`, with `CreateKey`, `SetString`, `SetDword`, `SetQword`, `SetMultiString` and `SetBinary`. In `SYSTEM`, use `ControlSet001`, as there is no `CurrentControlSet` yet. The functions of `lib\Common.ps1` are also there.
+
+- `SetValue(hive, path, name, type, data)` writes a value of any type, from its `REG_*` number and its bytes.
+- `DeleteValue(hive, path, name)` returns `$false` if there was nothing to delete. Put `[void]` before it if you do not need the answer.
+- For a large DWORD, write `[uint32]::MaxValue` and not `0xFFFFFFFF`, which PowerShell reads as -1.
 
 A function of the patch has to be inside the script block that uses it, and temporary files in `system32` should start with `usetupng`.
 
